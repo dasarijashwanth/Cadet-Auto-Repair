@@ -1,6 +1,6 @@
 // Production build: node scripts/build.mjs → dist/
 import crypto from "node:crypto";
-import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
+import { cp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -44,6 +44,7 @@ await writeFile(path.join(out, files.css), css);
 await writeFile(path.join(out, files.js), js);
 await writeFile(path.join(out, files.est), est);
 await writeFile(path.join(out, "data/services.js"), svc);
+try { await cp(path.join(root, "images"), path.join(out, "images"), { recursive: true }); } catch { /* no images dir */ }
 
 html = html
   .replace(style.whole, () => `<link rel="stylesheet" href="/${files.css}">`)
