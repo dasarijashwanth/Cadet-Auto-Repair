@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import vm from "node:vm";
-import { SERVICES, REVIEWS } from "../data/services.js";
+import { SERVICES, REVIEWS, SPECIALS, MAKES } from "../data/services.js";
 
 const estSrc = readFileSync(new URL("../estimator.js", import.meta.url), "utf8");
 const win = { matchMedia: () => ({ matches: true }), document: { addEventListener() {}, dispatchEvent() {} } };
@@ -26,6 +26,8 @@ test("service catalog has 8 complete services and reviews", () => {
     assert.ok(s.tiers.length >= 2 && s.highlights.length >= 3 && s.checklist.length >= 3);
   }
   assert.ok(REVIEWS.length >= 5);
+  assert.ok(SPECIALS.length >= 4);
+  assert.ok(MAKES.length >= 4);
 });
 
 test("all 8 interactive estimators compute cleanly", () => {

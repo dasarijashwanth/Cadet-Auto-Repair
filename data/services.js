@@ -275,3 +275,17 @@ export const REVIEWS = [
   { name: "Samir K.", vehicle: "2018 Subaru Outback · Highland Beach", service: "4-Wheel Laser Alignment & Suspension Check", rating: 5, date: "3 weeks ago", text: "Steering wheel was crooked after hitting a pothole on Congress Ave. Before/after printout was spot-on and they checked all bushings for free." },
   { name: "Hannah W.", vehicle: "2021 Mazda CX-5 · Delray Beach", service: "A/C Performance Service & Recharge", rating: 5, date: "1 month ago", text: "Lifesaver in the South Florida heat—blowing ice cold at 41°F at the center vent. Spotless shop and helpful front desk." },
 ];
+
+export const SPECIALS = [
+  { id: "promo-oil", code: "DELRAY15", badge: "First-Time / Local", title: "$15 Off Full Synthetic Oil & 40-Pt Check", desc: "Includes up to 6 qt API SP synthetic oil, OEM filter & digital photo report.", svcId: "full-synthetic-oil", saving: "$15 OFF" },
+  { id: "promo-brk", code: "BRAKE25", badge: "Safety Special", title: "$25 Off Ceramic Pads & Rotor Overhaul", desc: "Applies to any single-axle or 4-wheel brake overhaul with 24-mo warranty.", svcId: "brake-pad-rotor", saving: "$25 OFF" },
+  { id: "promo-ac", code: "COOLFL", badge: "Florida Heat", title: "Free A/C Vent Temp & Pressure Check", desc: "Instant cabin temperature & high/low side pressure check before recharging.", svcId: "ac-performance-recharge", saving: "FREE CHECK" },
+  { id: "promo-diag", code: "SCAN100", badge: "Fee Credited", title: "100% Diagnostic Fee Credited on Repair", desc: "Approve your repair with Cadet and pay $0 net diagnostic fee.", svcId: "obd-engine-diagnostics", saving: "100% CREDIT" },
+];
+
+export const MAKES = [
+  { group: "Asian Imports", brands: ["Toyota", "Honda", "Lexus", "Acura", "Nissan", "Infiniti", "Subaru", "Mazda", "Hyundai", "Kia"], note: "OEM-spec fluids, timing, GDI & hybrid systems" },
+  { group: "Domestic & Trucks", brands: ["Ford", "Chevrolet", "GMC", "Jeep", "Ram", "Dodge", "Buick", "Cadillac", "Lincoln", "Chrysler"], note: "Light-duty trucks, SUVs, brakes, A/C & electrical" },
+  { group: "European & Luxury", brands: ["BMW", "Mercedes-Benz", "Audi", "Volkswagen", "Porsche", "Volvo", "MINI", "Land Rover"], note: "Bi-directional coding, AGM BMS, Liqui Moly & Mann OEM" },
+  { group: "Hybrid & EV", brands: ["Toyota Hybrid", "Tesla", "Lexus Hybrid", "Honda Hybrid", "Hyundai/Kia EV", "Ford Hybrid"], note: "Brakes, alignment, 12V AGM & POE non-conductive A/C" },
+];

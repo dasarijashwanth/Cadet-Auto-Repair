@@ -276,6 +276,29 @@ body:not([data-page="home"]) footer.foot { margin-top: 56px; }
 .trust-ic { width: 42px; height: 42px; border-radius: 12px; background: var(--cobalt-soft); color: var(--cobalt); display: grid; place-items: center; font-size: 19px; flex: none; }
 .trust-card h3 { margin: 0 0 4px; font-family: var(--display); font-size: 16px; font-weight: 700; }
 .trust-card p { margin: 0; font-size: 13.5px; color: var(--muted); }
+.specials-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(255px, 1fr)); gap: 16px; }
+.promo-card {
+  background: linear-gradient(145deg, var(--navy), var(--navy-2)); color: #fff;
+  border-radius: var(--r-lg); padding: 20px; display: flex; flex-direction: column; gap: 10px;
+  border: 1px solid rgba(255, 255, 255, .12); box-shadow: var(--shadow-1);
+}
+.promo-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.promo-badge { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .07em; color: var(--amber); }
+.promo-val { font-family: var(--display); font-size: 13px; font-weight: 700; padding: 4px 10px; border-radius: 99px; background: var(--accent); color: #fff; }
+.promo-card h3 { margin: 0; font-family: var(--display); font-size: 17.5px; font-weight: 700; line-height: 1.25; }
+.promo-card p { margin: 0; font-size: 13px; color: rgba(226, 232, 240, .82); }
+.promo-foot { margin-top: auto; padding-top: 10px; border-top: 1px dashed rgba(255, 255, 255, .2); display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.promo-code { font-family: var(--mono); font-size: 12px; font-weight: 700; padding: 4px 8px; border-radius: 7px; background: rgba(255, 255, 255, .1); color: #e2e8f0; }
+.makes-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+.make-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 18px; box-shadow: var(--shadow-1); display: grid; gap: 10px; }
+.make-card h3 { margin: 0; font-family: var(--display); font-size: 17px; font-weight: 700; }
+.make-card p { margin: 0; font-size: 12.5px; color: var(--muted); }
+.brand-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+.brand-pills span { font-size: 12px; font-weight: 650; padding: 4px 9px; border-radius: 99px; background: var(--paper-2); color: var(--ink-2); }
+.rev-summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin-bottom: 20px; }
+.rev-stat { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 16px 18px; box-shadow: var(--shadow-1); }
+.rev-stat b { display: block; font-family: var(--display); font-size: 26px; font-weight: 700; color: var(--navy); }
+.rev-stat span { font-size: 12.5px; color: var(--muted); }
 
 /* Services Catalog */
 .controls { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 20px; }
@@ -671,6 +694,24 @@ footer.foot a:hover { text-decoration: underline; }
       </div>
     </div>
     <div class="board" id="homeFeatured"></div>
+
+    <div class="sec-head reveal" style="margin-top:52px">
+      <div>
+        <div class="k">Delray Beach Specials &amp; Coupons</div>
+        <h2>Current Service Offers</h2>
+        <p>Tap any offer to apply the code directly to your bay reservation—no printing required.</p>
+      </div>
+    </div>
+    <div class="specials-grid" id="homeSpecials"></div>
+
+    <div class="sec-head reveal" style="margin-top:52px">
+      <div>
+        <div class="k">Vehicles &amp; Makes Serviced</div>
+        <h2>Domestic, Asian, European &amp; Hybrid</h2>
+        <p>Factory-level bi-directional scan tools and OEM parts for virtually every vehicle on South Florida roads.</p>
+      </div>
+    </div>
+    <div class="makes-grid" id="homeMakes"></div>
   </div>
 </section>
 
@@ -713,6 +754,15 @@ footer.foot a:hover { text-decoration: underline; }
     </div>
     <div class="board" id="board"></div>
     <div class="tbl-wrap" id="boardTable" hidden></div>
+
+    <div class="sec-head reveal" style="margin-top:46px">
+      <div>
+        <div class="k">Makes &amp; Fleet Coverage</div>
+        <h2>Vehicles We Service in Delray Beach</h2>
+        <p>From daily commuters and family SUVs to European luxury cars, hybrids, and local commercial fleets.</p>
+      </div>
+    </div>
+    <div class="makes-grid" id="svcMakes"></div>
   </div>
 </section>
 
@@ -762,6 +812,24 @@ footer.foot a:hover { text-decoration: underline; }
               </select>
             </label>
           </div>
+          <div class="book-row">
+            <label>Visit preference
+              <select name="visitMode">
+                <option>Drop-Off &amp; Text Photo Updates</option>
+                <option>Wait in Lounge (Wi-Fi &amp; Coffee)</option>
+                <option>After-Hours Key Drop Box</option>
+              </select>
+            </label>
+            <label>Special / promo code (optional)
+              <select name="promo" id="bookPromo">
+                <option value="">None selected</option>
+                <option value="DELRAY15">DELRAY15 — $15 Off Synthetic Oil</option>
+                <option value="BRAKE25">BRAKE25 — $25 Off Brakes</option>
+                <option value="COOLFL">COOLFL — Free A/C Vent Check</option>
+                <option value="SCAN100">SCAN100 — 100% Diagnostic Credit</option>
+              </select>
+            </label>
+          </div>
           <label>Symptoms or notes (optional)<textarea name="notes" rows="3" placeholder="Squeaking brakes at low speed, warm A/C vent air, check engine light on…"></textarea></label>
           <button class="btn accent lg check-btn" type="submit"><span class="shine"></span>Confirm booking request</button>
         </form>
@@ -799,6 +867,12 @@ footer.foot a:hover { text-decoration: underline; }
         <p>Real service feedback from sedans, SUVs, trucks, and European models serviced in our bays.</p>
       </div>
     </div>
+    <div class="rev-summary reveal">
+      <div class="rev-stat"><b>4.9 / 5.0 ★</b><span>Average customer score</span></div>
+      <div class="rev-stat"><b>100%</b><span>Digital photo quotes upfront</span></div>
+      <div class="rev-stat"><b>24 mo / 24k mi</b><span>Parts &amp; labor warranty</span></div>
+      <div class="rev-stat"><b>Same-Day</b><span>Most maintenance &amp; A/C bays</span></div>
+    </div>
     <div class="rev-grid" id="revGrid"></div>
     <div class="panel" style="margin-top:22px">
       <h3 style="margin:0 0 10px;font-family:var(--display);font-size:21px">Share your Cadet visit</h3>
@@ -833,6 +907,7 @@ footer.foot a:hover { text-decoration: underline; }
         <a href="#faq" data-gopen="f-dropoff">4. Digital Photos &amp; Written Estimates</a>
         <a href="#faq" data-gopen="f-ev">5. Hybrid &amp; EV Service</a>
         <a href="#faq" data-gopen="f-location">6. Location, Parking &amp; Key Drop</a>
+        <a href="#faq" data-gopen="f-pay">7. Towing, Payments &amp; Amenities</a>
       </nav>
       <div class="guide-body">
         <details class="gd" id="f-warranty" open><summary>1. What does your 24-Month / 24,000-Mile Warranty cover?</summary><p>Every qualifying mechanical and electrical repair at Cadet Auto Repair includes a 24-month or 24,000-mile warranty covering both OEM-grade replacement parts and certified technician labor.</p></details>
@@ -841,6 +916,7 @@ footer.foot a:hover { text-decoration: underline; }
         <details class="gd" id="f-dropoff"><summary>4. How do digital inspections and Florida written estimates work?</summary><p>Before any work begins, our technician texts or emails photos and micrometer measurements of worn parts alongside a written, itemized quote. You approve only the work you want.</p></details>
         <details class="gd" id="f-ev"><summary>5. Do you service hybrids and electric vehicles?</summary><p>Yes—brakes, alignments, tires, cabin/A/C service (using non-conductive POE oil), 12V AGM batteries, suspension, and pre-purchase inspections are all supported on hybrid and EV models.</p></details>
         <details class="gd" id="f-location"><summary>6. Where are you located and is early drop-off available?</summary><p>We are located at <b>2038 SW 12th Ct, Delray Beach, FL 33445</b> (near Congress Ave, SW 10th St &amp; Linton Blvd, minutes from I-95 Exits 51 &amp; 52). Free on-site parking and an after-hours key drop box are available.</p></details>
+        <details class="gd" id="f-pay"><summary>7. Can I tow my car in, wait on-site, and what payments do you accept?</summary><p>Yes—have your tow truck drop directly at <b>2038 SW 12th Ct, Delray Beach, FL 33445</b> and call us at <a href="tel:+15616745061" style="color:var(--cobalt);font-weight:700">(561) 674-5061</a> so we reserve a bay. We offer a clean air-conditioned waiting lounge with Wi-Fi and accept all major credit/debit cards, Apple Pay, Google Pay, and fleet billing.</p></details>
       </div>
     </div>
   </div>
@@ -957,7 +1033,7 @@ footer.foot a:hover { text-decoration: underline; }
 
 <script src="estimator.js"></script>
 <script type="module">
-import { SERVICES, REVIEWS } from "./data/services.js";
+import { SERVICES, REVIEWS, SPECIALS, MAKES } from "/data/services.js";
 
 const SHOP = {
   name: "Cadet Auto Repair",
@@ -1073,6 +1149,27 @@ function renderHomeFeatured() {
   const featuredIds = ["full-synthetic-oil", "brake-pad-rotor", "obd-engine-diagnostics", "ac-performance-recharge"];
   const list = featuredIds.map((id) => SERVICES.find((s) => s.id === id)).filter(Boolean);
   $("#homeFeatured").innerHTML = list.map((s, i) => serviceCardHTML(s, i, true)).join("");
+}
+
+function renderSpecialsAndMakes() {
+  $("#homeSpecials").innerHTML = SPECIALS.map((p) => `
+    <article class="promo-card reveal">
+      <div class="promo-top"><span class="promo-badge">${esc(p.badge)}</span><span class="promo-val">${esc(p.saving)}</span></div>
+      <h3>${esc(p.title)}</h3>
+      <p>${esc(p.desc)}</p>
+      <div class="promo-foot">
+        <span class="promo-code">CODE: ${esc(p.code)}</span>
+        <button type="button" class="btn accent sm" data-apply-promo="${esc(p.code)}" data-promo-svc="${esc(p.svcId)}">Apply &amp; Book →</button>
+      </div>
+    </article>`).join("");
+  const makesHTML = MAKES.map((m) => `
+    <article class="make-card reveal">
+      <h3>${esc(m.group)}</h3>
+      <p>${esc(m.note)}</p>
+      <div class="brand-pills">${m.brands.map((b) => `<span>${esc(b)}</span>`).join("")}</div>
+    </article>`).join("");
+  $("#homeMakes").innerHTML = makesHTML;
+  $("#svcMakes").innerHTML = makesHTML;
 }
 
 /* Services board */
@@ -1276,6 +1373,16 @@ document.addEventListener("click", (e) => {
     if (svcId) { S.selected[svcId] = true; ls.set("selected", S.selected); renderServices(); renderBooking(); }
     return;
   }
+  const promoBtn = t.closest("[data-apply-promo]");
+  if (promoBtn) {
+    const code = promoBtn.dataset.applyPromo, svcId = promoBtn.dataset.promoSvc;
+    if (svcId) { S.selected[svcId] = true; ls.set("selected", S.selected); renderServices(); renderBooking(); }
+    const sel = $("#bookPromo");
+    if (sel) sel.value = code;
+    location.hash = "#book";
+    toast(`Promo ${code} applied to your booking!`);
+    return;
+  }
   const pick = t.closest("[data-pick]");
   if (pick) {
     const id = pick.dataset.pick;
@@ -1337,7 +1444,9 @@ $("#bookForm").addEventListener("submit", (e) => {
   const low = chosen.reduce((a, s) => a + s.priceFrom, 0), high = chosen.reduce((a, s) => a + s.priceTo, 0);
   S.bookings.unshift({
     name: f.name.value.trim(), phone: f.phone.value.trim(), vehicle: f.vehicle.value.trim(),
-    date: f.date.value, slot: f.slot.value, services: chosen.map((s) => s.name), est: `${usd(low)}–${usd(high)}`,
+    date: f.date.value, slot: `${f.slot.value}${f.visitMode?.value ? " · " + f.visitMode.value : ""}`,
+    services: chosen.map((s) => s.name),
+    est: `${usd(low)}–${usd(high)}${f.promo?.value ? " · Code " + f.promo.value : ""}`,
   });
   ls.set("bookings", S.bookings);
   e.currentTarget.reset();
@@ -1359,6 +1468,7 @@ $("#revForm").addEventListener("submit", (e) => {
 const dtInput = $("#bookForm").elements.date;
 if (dtInput) dtInput.value = new Date(Date.now() + 86400000).toISOString().slice(0, 10);
 
+renderSpecialsAndMakes();
 renderServices();
 renderBooking();
 renderReviews();

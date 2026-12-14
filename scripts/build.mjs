@@ -30,7 +30,8 @@ let html = await readFile(path.join(root, "index.html"), "utf8");
 const style = take(html, "style");
 const script = take(html, "script");
 const css = await minify(style.body, "css");
-const js = await minify(script.body, "js");
+const rawJs = script.body.replace(/(["'])\.\/data\//g, "$1/data/");
+const js = await minify(rawJs, "js");
 const est = await minify(await readFile(path.join(root, "estimator.js"), "utf8"), "js");
 const svc = await minify(await readFile(path.join(root, "data/services.js"), "utf8"), "js");
 
