@@ -16,7 +16,9 @@ async function minify(code, loader) {
   return (await esbuild.transform(code, { loader, minify: true, legalComments: "none", target: "es2020" })).code;
 }
 function take(html, tag) {
-  const re = new RegExp(`<${tag}(?![^>]*\\bsrc=)[^>]*>([\\s\\S]*?)</${tag}>`, "i");
+  const re = tag === "script"
+    ? /<script(?![^>]*\bsrc=)(?![^>]*application\/ld\+json)[^>]*>([\s\S]*?)<\/script>/i
+    : new RegExp(`<${tag}(?![^>]*\\bsrc=)[^>]*>([\\s\\S]*?)</${tag}>`, "i");
   const m = html.match(re);
   if (!m) throw new Error(`build: no inline <${tag}> found in index.html`);
   return { whole: m[0], body: m[1] };

@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import vm from "node:vm";
-import { SERVICES, REVIEWS, SPECIALS, MAKES } from "../data/services.js";
+import { SERVICES, REVIEWS, SPECIALS, MAKES, SYMPTOMS } from "../data/services.js";
 
 const estSrc = readFileSync(new URL("../estimator.js", import.meta.url), "utf8");
 const win = { matchMedia: () => ({ matches: true }), document: { addEventListener() {}, dispatchEvent() {} } };
@@ -18,9 +18,9 @@ function runEst(id, overrides = {}) {
   return c.compute(v);
 }
 
-test("service catalog has 8 complete services and reviews", () => {
-  assert.equal(SERVICES.length, 8);
-  assert.equal(new Set(SERVICES.map((s) => s.id)).size, 8);
+test("service catalog has 12 complete services, symptoms, specials and reviews", () => {
+  assert.equal(SERVICES.length, 12);
+  assert.equal(new Set(SERVICES.map((s) => s.id)).size, 12);
   for (const s of SERVICES) {
     assert.ok(s.name && s.category && s.priceFrom > 0 && s.priceTo >= s.priceFrom);
     assert.ok(s.tiers.length >= 2 && s.highlights.length >= 3 && s.checklist.length >= 3);
@@ -28,11 +28,12 @@ test("service catalog has 8 complete services and reviews", () => {
   assert.ok(REVIEWS.length >= 5);
   assert.ok(SPECIALS.length >= 4);
   assert.ok(MAKES.length >= 4);
+  assert.ok(SYMPTOMS.length >= 6);
 });
 
-test("all 8 interactive estimators compute cleanly", () => {
-  assert.equal(CALCS.length, 8);
-  assert.equal(new Set(CALCS.map((c) => c.id)).size, 8);
+test("all 10 interactive estimators compute cleanly", () => {
+  assert.equal(CALCS.length, 10);
+  assert.equal(new Set(CALCS.map((c) => c.id)).size, 10);
   for (const c of CALCS) {
     const r = runEst(c.id);
     assert.ok(r.stats.length >= 3, c.id);

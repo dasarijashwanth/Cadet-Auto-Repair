@@ -248,6 +248,52 @@ const CALCS = [
       };
     },
   },
+  {
+    id: "cooling", cat: "maint", name: "Cooling System, Thermostat & Water Pump", short: "COOL",
+    blurb: "Prevent Florida overheating with OEM coolant exchange, thermostat, or water pump pricing.",
+    inputs: () => [
+      seg("cls", "Vehicle class", "sedan", [["sedan", "4-Cyl / Sedan"], ["suv", "V6 / SUV / Truck"], ["lux", "European / Turbo"]]),
+      seg("scope", "Service scope", "thermostat", [["flush", "Coolant Exchange + Pressure Test"], ["thermostat", "Thermostat + Coolant"], ["pump", "Water Pump + Belt + Flush"]]),
+    ],
+    compute(v) {
+      const mul = { sedan: 1, suv: 1.16, lux: 1.38 }[v.cls];
+      const base = { flush: 165, thermostat: 345, pump: 620 }[v.scope];
+      const tot = base * mul;
+      return {
+        stats: [
+          { l: "Estimated cooling total", v: tot, f: "usd", big: true, hl: "win" },
+          { l: "Parts & OEM coolant", v: tot * 0.48, f: "usd" },
+          { l: "Labor & vacuum bleed", v: tot * 0.52, f: "usd" },
+          { l: "Warranty included", v: "24 mo / 24,000 mi", f: "txt", hl: "gold" },
+        ],
+        donut: { parts: [{ l: "OEM Parts & Coolant", v: tot * 0.48, c: C.parts }, { l: "Certified Labor", v: tot * 0.52, c: C.labor }] },
+        notes: ["Includes 18-PSI pressure leak test, combustion gas check, and cooling fan engagement verification."],
+      };
+    },
+  },
+  {
+    id: "tires", cat: "brakes", name: "Tires, Road-Force Balance & TPMS", short: "TIRE",
+    blurb: "Price 4-tire mounting, road-force vibration balancing, TPMS sensors, and alignment bundles.",
+    inputs: () => [
+      seg("svc", "Tire service", "mount", [["rot", "Rotate & Road-Force Balance"], ["mount", "4-Tire Mount & Balance"]]),
+      num("tpms", "TPMS sensors to replace", 0, 0, 4, 1, "num"),
+      seg("align", "Add 4-wheel alignment", "yes", [["yes", "+ Laser Alignment ($109)"], ["no", "Skip"]]),
+    ],
+    compute(v) {
+      const base = v.svc === "mount" ? 185 : 95;
+      const tpmsCost = v.tpms * 95;
+      const aln = v.align === "yes" ? 109 : 0;
+      const tot = base + tpmsCost + aln;
+      return {
+        stats: [
+          { l: "Estimated tire total", v: tot, f: "usd", big: true, hl: "win" },
+          { l: "Bundle savings", v: v.align === "yes" ? 10 : 0, f: "usd", hl: v.align === "yes" ? "gold" : "" },
+          { l: "TPMS programming", v: v.tpms ? `${v.tpms} sensor${v.tpms > 1 ? "s" : ""}` : "Relearn included", f: "txt" },
+        ],
+        notes: ["Includes alloy-safe mounting, valve stems, calibrated lug torque, and tread 32nds report."],
+      };
+    },
+  },
 ];
 
 let root, active = null, values = {}, cat = "all", query = "";

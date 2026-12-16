@@ -8,6 +8,29 @@
 <meta name="geo.region" content="US-FL">
 <meta name="geo.placename" content="Delray Beach, FL">
 <title>Cadet Auto Repair — Delray Beach, FL | 2038 SW 12th Ct | (561) 674-5061</title>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "AutoRepair",
+  "name": "Cadet Auto Repair",
+  "telephone": "+1-561-674-5061",
+  "email": "service@cadetautorepair.com",
+  "url": "https://cadet-auto-repair.vercel.app",
+  "priceRange": "$$",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "2038 SW 12th Ct",
+    "addressLocality": "Delray Beach",
+    "addressRegion": "FL",
+    "postalCode": "33445",
+    "addressCountry": "US"
+  },
+  "openingHoursSpecification": [
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"], "opens": "07:30", "closes": "18:00" },
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "08:00", "closes": "15:00" }
+  ]
+}
+</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='11' fill='%230b192c'/%3E%3Ccircle cx='20' cy='20' r='11.5' fill='none' stroke='%23f97316' stroke-width='2.6'/%3E%3Cpath d='M20 5v4M20 31v4M5 20h4M31 20h4' stroke='%23f97316' stroke-width='2.6' stroke-linecap='round'/%3E%3Ccircle cx='20' cy='20' r='5.5' fill='%23f59e0b'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -252,9 +275,9 @@ input:focus, textarea:focus, select:focus { border-color: var(--cobalt-bright); 
 @keyframes bob { to { transform: translateY(-8px); } }
 
 /* Shop Photography & Visual Cards */
-.facility-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 24px; }
-@media (max-width: 1040px) { .facility-grid { grid-template-columns: repeat(2, 1fr); } }
-@media (max-width: 560px) { .facility-grid { grid-template-columns: 1fr; } }
+.facility-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 24px; }
+@media (max-width: 980px) { .facility-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 580px) { .facility-grid { grid-template-columns: 1fr; } }
 .fac-card {
   background: var(--card); border: 1px solid var(--line); border-radius: var(--r-lg);
   overflow: hidden; box-shadow: var(--shadow-1); display: flex; flex-direction: column;
@@ -278,6 +301,48 @@ input:focus, textarea:focus, select:focus { border-color: var(--cobalt-bright); 
 .lounge-preview img { width: 100%; height: 160px; object-fit: cover; display: block; }
 .lounge-preview div { padding: 11px 13px; font-size: 12.5px; color: var(--ink-2); }
 .lounge-preview b { display: block; font-size: 13.5px; color: var(--navy); margin-bottom: 2px; }
+
+/* Symptom Triage & Interactive DVI Preview */
+.symptom-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(265px, 1fr)); gap: 12px; }
+.sym-btn {
+  text-align: left; background: var(--card); border: 1px solid var(--line); border-radius: var(--r);
+  padding: 15px 16px; display: flex; flex-direction: column; gap: 6px; box-shadow: var(--shadow-1);
+  transition: transform .25s var(--ease-out), border-color .2s, box-shadow .25s;
+}
+.sym-btn:hover { transform: translateY(-2px); border-color: var(--cobalt-bright); box-shadow: var(--shadow-2); }
+.sym-btn b { font-family: var(--display); font-size: 15px; color: var(--navy); }
+.sym-btn span { font-size: 12.5px; color: var(--muted); }
+.sym-links { display: flex; gap: 10px; margin-top: 4px; font-size: 12px; font-weight: 700; color: var(--cobalt); }
+.dvi-shell {
+  margin-top: 48px; background: linear-gradient(135deg, #ffffff, #f8fbff);
+  border: 1px solid var(--line); border-radius: var(--r-lg); padding: 26px;
+  box-shadow: var(--shadow-2); display: grid; grid-template-columns: 1fr 1.05fr; gap: 24px; align-items: center;
+}
+@media (max-width: 900px) { .dvi-shell { grid-template-columns: 1fr; padding: 18px; } }
+.dvi-list { display: grid; gap: 10px; }
+.dvi-item {
+  width: 100%; text-align: left; border: 1px solid var(--line); background: #fff;
+  border-radius: 14px; padding: 12px 14px; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  transition: border-color .2s, box-shadow .2s, transform .2s;
+}
+.dvi-item:hover { transform: translateX(2px); }
+.dvi-item.on { border-color: var(--cobalt); box-shadow: 0 0 0 3px rgba(29, 78, 216, .12); }
+.dvi-pill { font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 99px; white-space: nowrap; }
+.dvi-pill.red { background: var(--rose-soft); color: var(--rose); }
+.dvi-pill.amber { background: var(--amber-soft); color: var(--amber-deep); }
+.dvi-pill.green { background: var(--emerald-soft); color: var(--emerald); }
+.dvi-preview {
+  background: var(--navy); color: #fff; border-radius: 20px; overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, .14); box-shadow: var(--shadow-2);
+}
+.dvi-preview img { width: 100%; height: 220px; object-fit: cover; display: block; }
+.dvi-preview-body { padding: 16px 18px; display: grid; gap: 8px; }
+.dvi-preview-body p { margin: 0; font-size: 13.5px; color: rgba(226, 232, 240, .86); }
+dialog[open] { animation: dlgIn .28s var(--ease-out); }
+@keyframes dlgIn { from { opacity: 0; transform: translateY(10px) scale(.985); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
 
 .ticker { margin-top: 48px; border-top: 1px solid rgba(255, 255, 255, .12); background: rgba(0, 0, 0, .2); overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
 .ticker-track { display: flex; width: max-content; animation: marquee 48s linear infinite; }
@@ -653,7 +718,7 @@ footer.foot a:hover { text-decoration: underline; }
     </div>
     <div class="nav-right">
       <span class="live-dot" id="liveDot"><i></i><span id="liveText">Open Now · Delray Beach</span></span>
-      <a class="nav-tel" href="tel:+15616745061" aria-label="Call Cadet Auto Repair at (561) 674-5061">📞 <span>(561) 674-5061</span></a>
+      <a class="nav-tel" href="tel:+15616745061" aria-label="Call Cadet Auto Repair at (561) 674-5061"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg> <span>(561) 674-5061</span></a>
       <a class="btn accent sm" href="#book">Book a Bay</a>
     </div>
   </div>
@@ -681,20 +746,20 @@ footer.foot a:hover { text-decoration: underline; }
           <a class="btn glass lg" href="https://www.google.com/maps/dir/?api=1&destination=2038+SW+12th+Ct,+Delray+Beach,+FL+33445" target="_blank" rel="noopener">Directions ↗</a>
         </div>
         <div class="hero-loc-bar">
-          <a href="#contact" title="View shop map and directions">📍 2038 SW 12th Ct, Delray Beach, FL 33445</a>
+          <a href="#contact" title="View shop map and directions"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> 2038 SW 12th Ct, Delray Beach, FL 33445</a>
           <span class="sep" aria-hidden="true"></span>
-          <a href="tel:+15616745061">📞 (561) 674-5061</a>
+          <a href="tel:+15616745061"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg> (561) 674-5061</a>
           <span class="sep" aria-hidden="true"></span>
-          <span style="color:rgba(226,232,240,.85)">🕒 Mon–Fri 7:30–6 · Sat 8–3</span>
+          <span style="display:inline-flex;align-items:center;gap:6px;color:rgba(226,232,240,.85)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> Mon–Fri 7:30–6 · Sat 8–3</span>
         </div>
       </div>
       <div class="hero-art" id="heroArt" aria-hidden="true"></div>
     </div>
-    <div class="stats">
-      <div><b class="num">24 mo</b><span>parts &amp; labor warranty</span></div>
+    <div class="stats" id="heroStats">
+      <div><b class="num" data-count-to="24" data-suffix=" mo">24 mo</b><span>parts &amp; labor warranty</span></div>
       <div><b class="num">4.9 ★</b><span>Palm Beach driver rating</span></div>
-      <div><b class="num">45 min</b><span>express synthetic oil &amp; check</span></div>
-      <div><b class="num">100%</b><span>diagnostic credit on repair</span></div>
+      <div><b class="num" data-count-to="45" data-suffix=" min">45 min</b><span>express synthetic oil &amp; check</span></div>
+      <div><b class="num" data-count-to="100" data-suffix="%">100%</b><span>diagnostic credit on repair</span></div>
     </div>
   </div>
   <div class="ticker"><div class="ticker-track" id="tickerTrack"></div></div>
@@ -706,19 +771,19 @@ footer.foot a:hover { text-decoration: underline; }
   <div class="wrap">
     <div class="trust-strip reveal">
       <div class="trust-card">
-        <div class="trust-ic">📸</div>
+        <div class="trust-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></div>
         <div><h3>Digital Photo Inspections</h3><p>See micrometer brake readings, battery health, and fluid photos on your phone before approving a dime.</p></div>
       </div>
       <div class="trust-card">
-        <div class="trust-ic">❄️</div>
+        <div class="trust-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93L4.93 19.07"/></svg></div>
         <div><h3>South Florida A/C &amp; Cooling</h3><p>R-134a, R-1234yf &amp; hybrid POE A/C systems tested for peak Delray Beach summer vent temperatures.</p></div>
       </div>
       <div class="trust-card">
-        <div class="trust-ic">🛡️</div>
+        <div class="trust-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></div>
         <div><h3>24-Mo / 24,000-Mi Warranty</h3><p>OEM-spec parts and certified labor backed in writing—preserving your factory new-car warranty.</p></div>
       </div>
       <div class="trust-card">
-        <div class="trust-ic">📍</div>
+        <div class="trust-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
         <div><h3>Easy SW 12th Ct Access</h3><p>Just off Congress Ave &amp; Linton Blvd / SW 10th St in Delray Beach. Minutes from I-95 Exits 51 &amp; 52.</p></div>
       </div>
     </div>
@@ -726,7 +791,7 @@ footer.foot a:hover { text-decoration: underline; }
     <div class="sec-head reveal" style="margin-top:46px">
       <div>
         <div class="k">Inside Our Delray Beach Facility</div>
-        <h2>Spotless bays, clear diagnostics &amp; cozy lounge</h2>
+        <h2>Spotless bays, precision equipment &amp; cozy lounge</h2>
         <p>Take a look inside our shop at 2038 SW 12th Ct—built for speed, cleanliness, and total peace of mind.</p>
       </div>
     </div>
@@ -744,10 +809,37 @@ footer.foot a:hover { text-decoration: underline; }
         <div class="fac-body"><h3>Factory-Spec Parts &amp; Torque</h3><p>Geomet-coated rotors, ceramic pads, and calibrated torque tools—no shortcuts or guesswork.</p></div>
       </article>
       <article class="fac-card reveal">
+        <div class="fac-img"><img src="/images/ac-diagnostics.jpg" alt="Digital A/C recovery and engine diagnostic station connected to SUV in Delray Beach" loading="lazy"><span class="fac-tag">A/C &amp; Cooling</span></div>
+        <div class="fac-body"><h3>R-134a, R-1234yf &amp; Engine Tech</h3><p>Precision refrigerant recovery, vacuum leak verification, and bi-directional OEM diagnostics.</p></div>
+      </article>
+      <article class="fac-card reveal">
+        <div class="fac-img"><img src="/images/alignment-tires.jpg" alt="Modern sedan on 4-wheel laser alignment rack with optical wheel targets" loading="lazy"><span class="fac-tag">Laser Alignment</span></div>
+        <div class="fac-body"><h3>4-Wheel Optical Alignment &amp; Tires</h3><p>Before-and-after alignment printouts, steering angle resets, road-force balancing &amp; TPMS.</p></div>
+      </article>
+      <article class="fac-card reveal">
         <div class="fac-img"><img src="/images/waiting-lounge.jpg" alt="Bright air-conditioned customer waiting lounge with espresso bar and bay view" loading="lazy"><span class="fac-tag">A/C Lounge</span></div>
         <div class="fac-body"><h3>Cool Lounge &amp; Espresso Bar</h3><p>Wait comfortably in air-conditioned seating with fast Wi-Fi, fresh coffee, and clear bay views.</p></div>
       </article>
     </div>
+
+    <div class="dvi-shell reveal">
+      <div>
+        <div style="font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--cobalt);margin-bottom:6px">Transparent Show-and-Why Process</div>
+        <h2 style="font-family:var(--display);font-size:clamp(24px,3vw,34px);line-height:1.1;margin:0 0 10px">Preview a real Digital Vehicle Inspection</h2>
+        <p style="margin:0 0 16px;color:var(--muted);font-size:14px">Tap an inspection item below to see what Cadet texts to your phone before any work begins—real measurements, photos, and clear priority.</p>
+        <div class="dvi-list" id="dviList"></div>
+      </div>
+      <div class="dvi-preview" id="dviPreview"></div>
+    </div>
+
+    <div class="sec-head reveal" style="margin-top:46px">
+      <div>
+        <div class="k">Symptom Triage Finder</div>
+        <h2>What&apos;s your vehicle doing?</h2>
+        <p>Select a symptom below to inspect the matching repair package or price it immediately in our estimator.</p>
+      </div>
+    </div>
+    <div class="symptom-grid" id="symptomGrid"></div>
 
     <div class="sec-head reveal" style="margin-top:46px">
       <div>
@@ -756,8 +848,8 @@ footer.foot a:hover { text-decoration: underline; }
         <p>Tap any package for full inspection specs, or jump to our interactive cost estimator.</p>
       </div>
       <div style="display:flex;gap:10px;flex-wrap:wrap">
-        <a class="btn sm" href="#estimator">Open 8 estimators</a>
-        <a class="btn dark sm" href="#services">View all 8 services →</a>
+        <a class="btn sm" href="#estimator">Open 10 estimators</a>
+        <a class="btn dark sm" href="#services">View all 12 services →</a>
       </div>
     </div>
     <div class="board" id="homeFeatured"></div>
@@ -800,6 +892,7 @@ footer.foot a:hover { text-decoration: underline; }
         <button type="button" data-tab="Brakes & Suspension">Brakes &amp; Ride <span class="cnt" data-count="Brakes & Suspension"></span></button>
         <button type="button" data-tab="Diagnostics">Diagnostics <span class="cnt" data-count="Diagnostics"></span></button>
         <button type="button" data-tab="AC & Electrical">A/C &amp; Electrical <span class="cnt" data-count="AC & Electrical"></span></button>
+        <button type="button" data-tab="Engine & Cooling">Engine &amp; Cooling <span class="cnt" data-count="Engine & Cooling"></span></button>
         <button type="button" data-tab="saved">Saved ☆ <span class="cnt" data-count="saved"></span></button>
       </div>
       <div class="right">
@@ -934,7 +1027,7 @@ footer.foot a:hover { text-decoration: underline; }
   <div class="wrap">
     <div class="sec-head reveal">
       <div>
-        <div class="k">8 Interactive Estimators</div>
+        <div class="k">10 Interactive Estimators</div>
         <h2>Price your repair upfront</h2>
         <p>Adjust vehicle class, parts grade, and mileage to preview honest parts-vs-labor ranges before dropping off your keys in Delray Beach.</p>
       </div>
@@ -1035,11 +1128,11 @@ footer.foot a:hover { text-decoration: underline; }
 
         <div class="contact-mini-grid">
           <a class="contact-item" href="tel:+15616745061">
-            <span class="contact-ic">📞</span>
+            <span class="contact-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
             <div><div class="contact-k">Service Desk (Tap to Call)</div><div class="contact-v">(561) 674-5061</div></div>
           </a>
           <a class="contact-item" href="mailto:service@cadetautorepair.com">
-            <span class="contact-ic">✉</span>
+            <span class="contact-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></span>
             <div><div class="contact-k">Email &amp; Written Quotes</div><div class="contact-v">service@cadetautorepair.com</div></div>
           </a>
         </div>
@@ -1119,7 +1212,7 @@ footer.foot a:hover { text-decoration: underline; }
 
 <script src="estimator.js"></script>
 <script type="module">
-import { SERVICES, REVIEWS, SPECIALS, MAKES } from "/data/services.js";
+import { SERVICES, REVIEWS, SPECIALS, MAKES, SYMPTOMS } from "/data/services.js";
 
 const SHOP = {
   name: "Cadet Auto Repair",
@@ -1266,6 +1359,47 @@ function renderSpecialsAndMakes() {
   $("#svcMakes").innerHTML = makesHTML;
 }
 
+const DVI_ITEMS = [
+  { id: "dvi-brk", title: "Front Ceramic Pads & Rotor Spec", status: "Action Recommended", cls: "red", metric: "3.2 mm remaining", img: "/images/brake-precision.jpg", note: "OEM wear threshold is 3.0 mm. Rotor runout measured 0.0015 in—coated rotor & ceramic pad overhaul quoted upfront.", svcId: "brake-pad-rotor" },
+  { id: "dvi-ac", title: "A/C Vent Temp & Refrigerant Pressure", status: "Checked · Healthy", cls: "green", metric: "41°F Center Vent", img: "/images/ac-diagnostics.jpg", note: "Evacuation & exact-weight recharge complete; high/low manifold pressures holding steady under Florida idle load.", svcId: "ac-performance-recharge" },
+  { id: "dvi-aln", title: "4-Wheel Optical Camber & Toe", status: "Monitor Soon", cls: "amber", metric: "LF Toe +0.18°", img: "/images/alignment-tires.jpg", note: "Slight front-left toe drift from road impact; laser alignment brings all 4 wheels back to green OEM spec.", svcId: "wheel-alignment-suspension" },
+  { id: "dvi-tab", title: "Full 40-Point Fluid & Battery Check", status: "Passed · Green", cls: "green", metric: "12.6V · 640 CCA", img: "/images/digital-inspection.jpg", note: "Synthetic oil fresh, coolant 18-PSI pressure test passed, and starter/alternator ripple within factory range.", svcId: "full-synthetic-oil" },
+];
+let activeDvi = DVI_ITEMS[0].id;
+function renderDVI() {
+  const cur = DVI_ITEMS.find((x) => x.id === activeDvi) || DVI_ITEMS[0];
+  $("#dviList").innerHTML = DVI_ITEMS.map((d) => `
+    <button type="button" class="dvi-item ${d.id === cur.id ? "on" : ""}" data-dvi="${d.id}">
+      <span><b style="display:block;font-size:14px">${esc(d.title)}</b><span style="font-size:12.5px;color:var(--muted)">${esc(d.metric)}</span></span>
+      <span class="dvi-pill ${d.cls}">${esc(d.status)}</span>
+    </button>`).join("");
+  $("#dviPreview").innerHTML = `
+    <img src="${esc(cur.img)}" alt="${esc(cur.title)}">
+    <div class="dvi-preview-body">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
+        <b style="font-family:var(--display);font-size:16px">${esc(cur.title)}</b>
+        <span class="dvi-pill ${cur.cls}">${esc(cur.metric)}</span>
+      </div>
+      <p>${esc(cur.note)}</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:4px">
+        <button type="button" class="btn accent sm" data-open-svc="${esc(cur.svcId)}">Inspect Package →</button>
+        <button type="button" class="btn glass sm" data-pick="${esc(cur.svcId)}">+ Add to Booking</button>
+      </div>
+    </div>`;
+}
+
+function renderSymptoms() {
+  $("#symptomGrid").innerHTML = SYMPTOMS.map((sym) => `
+    <div class="sym-btn reveal">
+      <b>${esc(sym.label)}</b>
+      <span>${esc(sym.detail)}</span>
+      <div class="sym-links">
+        <button type="button" class="card-link" data-open-svc="${esc(sym.svcId)}">Service details →</button>
+        <button type="button" class="card-link" data-open-calc="${esc(sym.calcId)}">Estimate cost →</button>
+      </div>
+    </div>`).join("");
+}
+
 /* Services board */
 function filteredServices() {
   const q = S.q.trim().toLowerCase();
@@ -1410,9 +1544,13 @@ function renderBooking() {
   $("#bTime").textContent = chosen.length ? (chosen.length === 1 ? chosen[0].duration : `${chosen.length}–${chosen.length * 1.5} hrs`) : "–";
   $("#bookingList").innerHTML = S.bookings.map((b, i) => `
     <div style="border:1px solid var(--line-soft);border-radius:13px;padding:12px;background:#fff">
-      <div style="display:flex;justify-content:space-between;gap:8px"><b>${esc(b.vehicle)}</b><button type="button" class="btn sm" data-delbook="${i}">Cancel</button></div>
+      <div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><b>${esc(b.vehicle)}</b><button type="button" class="btn sm" data-delbook="${i}">Cancel</button></div>
       <div style="font-size:12.5px;color:var(--muted)">${esc(b.date)} · ${esc(b.slot)}</div>
       <div style="font-size:12.5px;margin-top:4px">${esc(b.services.join(", "))} (${esc(b.est)})</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
+        <button type="button" class="btn sm" data-ics="${i}">Add to Calendar</button>
+        <a class="btn sm" href="https://www.google.com/maps/dir/?api=1&destination=2038+SW+12th+Ct,+Delray+Beach,+FL+33445" target="_blank" rel="noopener">Directions ↗</a>
+      </div>
     </div>`).join("") || `<div style="color:var(--muted);font-size:13.5px">No bookings yet. Submit the form on the left to save a bay request at 2038 SW 12th Ct, Delray Beach.</div>`;
 }
 
@@ -1456,6 +1594,8 @@ const CALC_TO_SVC = {
   battery: "battery-charging-system",
   annual: "scheduled-30k-60k",
   fleet: "full-synthetic-oil",
+  cooling: "cooling-radiator-waterpump",
+  tires: "tires-tpms-roadforce",
 };
 
 /* Events */
@@ -1475,6 +1615,28 @@ document.addEventListener("click", (e) => {
     if (sel) sel.value = code;
     location.hash = "#book";
     toast(`Promo ${code} applied to your booking!`);
+    return;
+  }
+  const dviBtn = t.closest("[data-dvi]");
+  if (dviBtn) { activeDvi = dviBtn.dataset.dvi; renderDVI(); return; }
+  const openCalcBtn = t.closest("[data-open-calc]");
+  if (openCalcBtn) {
+    location.hash = "#estimator";
+    setTimeout(() => window.CadetEstimator?.openCalc(openCalcBtn.dataset.openCalc, true), 40);
+    return;
+  }
+  const icsBtn = t.closest("[data-ics]");
+  if (icsBtn) {
+    const b = S.bookings[+icsBtn.dataset.ics];
+    if (b) {
+      const dt = (b.date || "").replace(/-/g, "");
+      const ics = ["BEGIN:VCALENDAR","VERSION:2.0","BEGIN:VEVENT",`DTSTART;VALUE=DATE:${dt}`,`SUMMARY:Cadet Auto Repair — ${b.vehicle}`,`DESCRIPTION:${b.services.join(", ")} (${b.slot}) | Call (561) 674-5061`,`LOCATION:${SHOP.address}`,"END:VEVENT","END:VCALENDAR"].join("\r\n");
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar" }));
+      a.download = `cadet-auto-repair-${dt || "visit"}.ics`;
+      a.click();
+      toast("Calendar invite downloaded!");
+    }
     return;
   }
   const pick = t.closest("[data-pick]");
@@ -1546,8 +1708,57 @@ $("#bookForm").addEventListener("submit", (e) => {
   e.currentTarget.reset();
   if (dtInput) dtInput.value = new Date(Date.now() + 86400000).toISOString().slice(0, 10);
   renderBooking();
+  burstConfetti();
   toast("Bay request saved! Call (561) 674-5061 for urgent drop-offs.");
 });
+
+/* Hero Parallax, Stat Counters, Confetti & Dialog Backdrop Close */
+const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
+if (!REDUCED) {
+  let raf = 0, mx = 0, my = 0;
+  $(".hero")?.addEventListener("mousemove", (e) => {
+    const r = e.currentTarget.getBoundingClientRect();
+    mx = (e.clientX - r.left) / r.width - 0.5;
+    my = (e.clientY - r.top) / r.height - 0.5;
+    if (!raf) raf = requestAnimationFrame(() => {
+      raf = 0;
+      $$(".float-card").forEach((c) => { c.style.setProperty("--px", mx.toFixed(3)); c.style.setProperty("--py", my.toFixed(3)); });
+    });
+  }, { passive: true });
+
+  $$("#heroStats [data-count-to]").forEach((el) => {
+    const to = Number(el.dataset.countTo), suf = el.dataset.suffix || "", t0 = performance.now(), dur = 750;
+    const step = (t) => { const p = Math.min(1, (t - t0) / dur); el.textContent = Math.round(to * (1 - Math.pow(1 - p, 3))) + suf; if (p < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  });
+}
+
+function burstConfetti() {
+  if (REDUCED) return;
+  const cv = $("#confetti"), ctx = cv?.getContext("2d");
+  if (!cv || !ctx) return;
+  cv.width = innerWidth; cv.height = innerHeight;
+  const cols = ["#f97316", "#f59e0b", "#1d4ed8", "#059669", "#34d399"];
+  const pts = Array.from({ length: 44 }, (_, i) => ({
+    x: cv.width / 2 + (Math.random() - 0.5) * 160, y: cv.height * 0.65,
+    vx: (Math.random() - 0.5) * 9, vy: -Math.random() * 9 - 4,
+    r: 3 + Math.random() * 4, c: cols[i % cols.length], a: 1,
+  }));
+  const tick = () => {
+    ctx.clearRect(0, 0, cv.width, cv.height);
+    let alive = false;
+    for (const p of pts) {
+      p.x += p.vx; p.y += p.vy; p.vy += 0.28; p.a -= 0.016;
+      if (p.a > 0) { alive = true; ctx.globalAlpha = p.a; ctx.fillStyle = p.c; ctx.fillRect(p.x, p.y, p.r, p.r * 1.4); }
+    }
+    ctx.globalAlpha = 1;
+    if (alive) requestAnimationFrame(tick); else ctx.clearRect(0, 0, cv.width, cv.height);
+  };
+  requestAnimationFrame(tick);
+}
+
+$$("dialog").forEach((d) => d.addEventListener("click", (e) => { if (e.target === d) d.close(); }));
+addEventListener("resize", () => { if (PAGE === "services") moveThumb(); }, { passive: true });
 
 $("#revForm").addEventListener("submit", (e) => {
   e.preventDefault();
@@ -1563,6 +1774,8 @@ const dtInput = $("#bookForm").elements.date;
 if (dtInput) dtInput.value = new Date(Date.now() + 86400000).toISOString().slice(0, 10);
 
 renderSpecialsAndMakes();
+renderDVI();
+renderSymptoms();
 renderServices();
 renderBooking();
 renderReviews();
